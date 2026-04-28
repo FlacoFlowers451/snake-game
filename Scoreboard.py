@@ -1,0 +1,23 @@
+from turtle import Turtle
+
+class Scoreboard(Turtle):
+    def __init__(self):
+        super().__init__()
+        self.ht() #This hides the turtle, so it only shows our score board.
+        self.penup()
+        self.score = 0
+        self.color("white")
+        self.goto(0,310)
+        self.write(f"Score: {self.score}", align="center", font=("Courier", 20, "bold"))
+
+    def update_scoreboard(self):
+        self.clear()
+        self.write(f"Score: {self.score}", align="center", font=("Courier", 20, "normal"))
+
+    def increase_score(self):
+        self.score += 1
+        self.update_scoreboard()
+
+    def game_over(self):
+        self.goto(0,0)
+        self.write("Game Over.", align="center", font=("Courier", 20, "bold"))
